@@ -1,14 +1,25 @@
-# FixFirst · Private design review
+# FixFirst
 
-[Download FixFirst.zip](FixFirst.zip) and extract index.html. Open it in a browser that permits local files. Select A, B or C. Try “Smoke reported”, restart and choose “No signs”. Expand the costs and open technician questions. In C, switch the quote by ±20%. No information is saved or sent.
+Compare appliance repair costs with replacement and prepare questions for a technician. No account or installation required.
 
-[Design decision](DESIGN.md) · [Validation and limitations](evidence/README.md) · [Source](design/index.html)
+![Desktop workshop ticket showing a fictional 11-year fridge, LKR 145,000 quote and Replace likely verdict](screenshots/1440.png)
 
-|Direction|Width|Entry|Safety question|Verdict|Stop|
-|---|---:|---|---|---|---|
-|A|390|[entry](evidence/A-390-entry.png)|[entry](evidence/A-390-entry.png)|[result](evidence/A-390-result.png)|[stop](evidence/A-390-stop.png)|
-|A|1440|[entry](evidence/A-1440-entry.png)|[entry](evidence/A-1440-entry.png)|[result](evidence/A-1440-result.png)|[stop](evidence/A-1440-stop.png)|
-|B|390|[entry](evidence/B-390-entry.png)|[check](evidence/B-390-check.png)|[result](evidence/B-390-result.png)|[stop](evidence/B-390-stop.png)|
-|B|1440|[entry](evidence/B-1440-entry.png)|[check](evidence/B-1440-check.png)|[result](evidence/B-1440-result.png)|[stop](evidence/B-1440-stop.png)|
-|C|390|[entry](evidence/C-390-entry.png)|[entry](evidence/C-390-entry.png)|[result](evidence/C-390-result.png)|[stop](evidence/C-390-stop.png)|
-|C|1440|[entry](evidence/C-1440-entry.png)|[entry](evidence/C-1440-entry.png)|[result](evidence/C-1440-result.png)|[stop](evidence/C-1440-stop.png)|
+<img src="screenshots/390.png" width="300" alt="Mobile fridge form and job ticket with the 30 percent repair planning ceiling and brief actions">
+
+## Start locally
+
+[Download Workshop.zip](Workshop.zip), extract the folder and open index.html in a modern browser. See [START.txt](START.txt) for a local server option if file access is restricted. The offline cache needs a supported browser on localhost or HTTPS. Use a dedicated origin. Do not serve a folder containing personal files.
+
+Choose **Try the fridge example** for a fictional case or enter your own observations. Check the safety list first. Leave an unknown repair quote blank. Include delivery, installation and disposal once each. Use a dot for decimals and no grouping separators. Changing currency clears all amounts. Use **Make job ticket** to review the numbers.
+
+**Safety comes first.** Stop using the appliance if you observe warning signs. Contact a qualified professional or the appropriate emergency or utility service. Report signs using the safety selector. The app does not interpret symptoms automatically.
+
+FixFirst helps compare costs and prepare questions. It does not diagnose faults or guarantee savings, lifespan or repair success. Check your own warranty documents or provider for coverage.
+
+## Privacy and portability
+
+Save case stores a complete case in this browser profile. My cases lets you reopen, duplicate, delete or import. Ticket numbers are session labels. Export JSON for a backup before clearing site data. Cases and exports are unencrypted. Use a single tab. File-based storage varies by browser. Deleting a saved case cannot remove copies you downloaded or shared.
+
+Review the brief before opening WhatsApp, Gmail or your email handler. Opening shares the text with that destination. No message is sent automatically. If an app is unavailable or truncates a long link, copy or download the text. Attach any photos manually. Optional searches send the model and search term to Google after confirmation. Verify results independently.
+
+[Decision rules and architecture](ARCHITECTURE.md) · [Validation](VALIDATION.md) · [MIT licence](LICENSE) · Mahith Sheshan

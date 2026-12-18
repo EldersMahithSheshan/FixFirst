@@ -1,3 +1,5 @@
+> Historical design record. A was selected for private implementation. See README.md for the current product.
+
 # FixFirst design decision pending
 
 A household needs to decide whether to approve a repair. A safety warning must interrupt the decision before any price comparison. These are scripted examples for review, with no case collection, diagnosis, storage or outside services.

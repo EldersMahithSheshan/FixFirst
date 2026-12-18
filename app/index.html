@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#202520">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>FixFirst · Workshop job ticket</title>
+<link rel="stylesheet" href="paper.css">
+<link rel="icon" href="mark.svg">
+<script defer src="rules.js"></script><script defer src="ticket.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><b>FF</b> FixFirst</div>
+<nav><button id="fresh">＋ New case</button><button id="cases">My cases</button><button id="photos">Photo checklist</button></nav>
+</div></header>
+<main class="wrap">
+<div class="intro"><div><small>Workshop job ticket · No. <span id="number">0001</span></small>
+<h1>Repair it, or replace it<span>?</span></h1></div><button id="example">Try the fridge example</button></div>
+<div class="layout">
+<form id="worksheet" autocomplete="off" novalidate>
+<fieldset><legend><i>01</i> Your appliance</legend><div id="info" class="fields"></div></fieldset>
+<div id="warning" role="alert"></div>
+<fieldset id="costs"><legend><i>02</i> Compare costs</legend><div id="prices" class="fields"></div>
+<details><summary>Breakdown &amp; annual savings</summary><div class="fields" id="extras"></div></details></fieldset>
+<p id="error" role="alert"></p>
+<div class="buttons"><button class="orange" id="calculate">Make job ticket →</button><button type="button" id="save">Save case</button><button type="button" id="export">Export JSON</button></div>
+</form>
+<article id="ticket" tabindex="-1" aria-label="Job ticket"></article>
+</div>
+<footer>FixFirst helps compare costs and prepare questions. It does not diagnose the fault or guarantee savings, lifespan or repair success. <span id="offline"></span></footer>
+</main>
+<dialog aria-labelledby="dialogTitle"><button id="close">Close ×</button><h2 id="dialogTitle"></h2><div id="panel"></div></dialog>
+<div role="status" id="status"></div>
+</body></html>
