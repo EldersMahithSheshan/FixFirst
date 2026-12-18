@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>FixFirst · Design study</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#dedbd1;color:#212322;font:16px/1.48 Arial,sans-serif;--accent:#fa7027;--paper:#fff9ea;--ink:#212322;--radius:2px;font-variant-numeric:tabular-nums}
+nav,header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+nav{padding:6px 4%;background:#202328;color:white;font:13px Arial}nav div{display:flex;gap:8px}
+a,button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:46px;color:inherit;font:inherit;cursor:pointer;text-decoration:none;border:1px solid;background:transparent;padding:8px 14px;border-radius:var(--radius);touch-action:manipulation}
+nav a{border:none;border-radius:30px}nav a[aria-current]{background:white;color:#202328}
+:is(a,button):hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid #1475fc;outline-offset:3px;box-shadow:0 0 0 3px white}
+main{margin:clamp(16px,4vw,60px) auto;width:min(94%,1050px);background:var(--paper);padding:clamp(18px,4vw,52px)}
+header{border-bottom:2px solid;padding-bottom:16px}strong{font:bold 30px Arial;letter-spacing:-2px}
+small,legend{font:bold 13px/1.5 monospace;text-transform:uppercase;letter-spacing:1px}
+article{display:grid;grid-template-columns:1fr 1.1fr;gap:6%;align-items:center;padding:34px 0}
+section{min-width:0}h1{font:bold clamp(36px,5vw,66px)/1 Arial;letter-spacing:-.055em;margin:15px 0;text-wrap:balance}p{max-width:48ch;text-wrap:pretty}
+.primary,[aria-pressed=true]{background:var(--accent);color:var(--ink);font-weight:bold;border:2px solid var(--ink)}
+.primary{padding:14px 24px;gap:20px}footer{border-top:1px solid;padding-top:20px}
+table{border-collapse:collapse;width:100%;font:15px/1.5 monospace}td,th{text-align:left;padding:12px 0;border-bottom:1px solid}td{text-align:right}
+.A main{border:2px solid;box-shadow:6px 6px #212322;background-image:linear-gradient(90deg,#fa7027 10px,transparent 10px)}
+.A footer{border-top:2px dashed}.A strong:before{content:'/// ';color:#bf4300}
+.A h1.stamp{font:bold clamp(26px,3.4vw,46px) monospace;display:inline-block;text-transform:uppercase;transform:rotate(-4deg);border:5px double;padding:6px 10px;color:#ad3700}
+.barcode{height:32px;width:125px;background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 5px,currentColor 5px 10px,transparent 10px 12px,currentColor 12px 13px,transparent 13px 17px)}
+.B{background:#f7f6e9;--paper:#f7f6e9;color:#163e32;--accent:#164e3c;--ink:white;--radius:40px;font-size:18px}
+.B strong,.B h1{font-family:Georgia,serif;font-weight:normal;letter-spacing:-.04em}.B strong{font-style:italic;font-weight:bold}
+.B article{grid-template-columns: .88fr 1.12fr}.B header,.B footer{border:none}
+.B main{margin-top:12px}.B .primary,.B [aria-pressed=true]{border-color:#164e3c}
+svg{width:100%;max-height:385px;display:block}
+details{border-block:1px solid;padding:6px 0}summary{cursor:pointer;line-height:48px;font-weight:bold}summary:hover{text-decoration:underline}
+.C{background:#11142a;--paper:#11142a;color:#f4f6ff;--accent:#c4ff77;--ink:#11142a;--radius:14px}
+.C main{max-width:820px;margin-top:0}.C header{border-color:#50536b}.C strong{color:var(--accent)}
+.C article{display:block;text-align:center;padding:24px 0}.C p{margin:14px auto}.C h1{font-family:'DejaVu Sans',sans-serif;font-size:clamp(34px,5vw,56px)}
+.C .row{justify-content:center}.C footer{border-color:#50536b}.C small{color:#c1bbff}
+.track{height:20px;background:#474965;border-radius:5px;position:relative;margin:36px 0 12px}.track i{display:block;background:#b4a5ff;height:100%;border-radius:5px}.track b{position:absolute;left:30%;bottom:0;height:30px;border-left:3px solid #c4ff77}.track b:before{content:'30% limit';white-space:nowrap;position:absolute;bottom:100%;left:-30px;font-size:13px}
+.warning{border:2px solid;padding:18px;background:#ffe2d5;color:#762407;border-radius:var(--radius)}
+@media(max-width:800px){article,.B article{grid-template-columns:1fr;gap:14px;padding:22px 0}main{max-width:555px}.B main{margin-top:0}svg{max-height:170px}.primary{width:100%;order:-1}footer{justify-content:center}nav{padding:5px 12px}nav a{padding:6px 8px}.barcode{width:80px}small{font-size:12px}.B{font-size:16px}.row button{flex:1;padding:8px}header strong{font-size:25px}}
+</style>
+<nav aria-label="Concept"><span>Design preview · Fictional case</span><div><a href="#A">A</a><a href="#B">B</a><a href="#C">C</a></div></nav>
+<main></main>
+<script>
+const main=document.querySelector('main')
+const drawing=`<svg aria-hidden="true" viewBox="0 0 360 360" fill="none" stroke="#173f33" stroke-width="4">
+<path fill="#d6e7c9" stroke="none" d="M8 334V177a172 172 0 0 1 344 0v157Z"/>
+<circle cx="268" cy="88" r="49" fill="#f8bc67" stroke="none"/>
+<path d="M12 310h336M80 310Q8 241 35 204q47 14 45 106M290 310q6-80 40-73 7 40-40 73" fill="#70a382"/>
+<g transform="rotate(-6 180 180)"><rect x="81" y="75" width="196" height="225" rx="13" fill="#fffdf0"/><path d="M81 126h196M99 101h49" stroke-width="6"/><circle cx="240" cy="101" r="12" fill="#f8bc67"/>
+<circle cx="179" cy="209" r="66" fill="#85b6a2"/><circle cx="179" cy="209" r="51" fill="#194e40"/>
+<path d="M131 221q15-24 48-5t48-5a48 48 0 0 1-96 10" fill="#b8dece"/><path d="M147 196q4-18 24-21" stroke="#fffdf0" stroke-linecap="round"/></g>
+<path d="M48 70v44M26 92h44m225 67v32m-16-16h32" stroke-linecap="round"/></svg>`
+const caseText='Washer · 4 years old · Out of warranty'
+const history='Spin cycle stalled yesterday. Needed this week. No previous major repairs.'
+const math='LKR 140,000 + 6,000 delivery + 4,000 installation = 150,000. At 4 of 10 assumed years (40%), 6 years may remain. Repair works out to LKR 5,000 per remaining year versus 15,000 per new year. Lifespan is uncertain.'
+const next='Ask for a fixed price including parts and labour, and check the repair warranty.'
+const safety='Stop using the washer. Seek qualified help. If there’s immediate danger, contact local emergency services or the relevant utility.'
+function render(){
+ const [raw,state='entry',change]=location.hash.slice(1).split('/')
+ const k=['A','B','C'].includes(raw)?raw:'A', a=k==='A',b=k==='B',c=k==='C',stop=state==='stop',result=state==='result',brief=state==='questions'
+ document.body.className=k
+ document.querySelectorAll('nav a').forEach(x=>x.textContent===k?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'))
+ const link=(s,t,primary=false)=>`<a class="${primary?'primary':''}" href="#${k}/${s}">${t}</a>`
+ const choice=(s,t,on)=>`<button data-state="${s}" aria-pressed="${on}">${t}</button>`
+ const pct=Number(change)||20
+ const controls=`<div class="row">${[16,20,24].map((v,i)=>choice('result/'+v,['−20%','Quoted','+20%'][i],pct===v)).join('')}</div>`
+ const title=stop?'Safety stop':brief?'Ask before you agree':result?'Repair likely':a?'Safety check':b?'Any warning signs?':'Check for danger'
+ const heading=`<small>${stop?'! Smoke reported':brief?'Technician questions':result?'Decision · Washer':'Washer · Step 1 of 2'}</small><h1 tabindex="-1" class="${result?'stamp':''}">${title}</h1>`
+ const explanation='The LKR 30,000 quote is 20% of replacement. With no major repairs and age below 60% of planning life, the 30% repair limit is LKR 45,000.'
+ const detail=`<details><summary>How the costs compare</summary><p>${math}</p><p>Even at ±20%, the quote stays within budget (LKR 24,000–36,000).</p></details>`
+ const table=`<table aria-label="Washer costs in LKR"><thead><tr><th>Job ticket</th><th>LKR</th></tr></thead><tbody>${[['Repair quote','30,000'],['Replacement total','150,000'],['Repair limit','45,000'],['Quote ±20%','24,000–36,000']].map(([x,y])=>'<tr><th>'+x+'</th><td>'+y+'</td></tr>').join('')}</tbody></table>`
+ const gauge=`<div class="track" aria-hidden="true"><i style="width:${pct}%"></i><b></b></div><p aria-live="polite">LKR ${pct*1.5},000 · ${pct}% of LKR 150,000</p>${controls}`
+ const intro=b&&state==='entry'
+ let content=intro?`<section>${drawing}</section><section><small>Meet the appliance</small><h1 tabindex="-1">Your washer</h1><p>${caseText}. ${history}</p>${link('check','Check warning signs →',true)}</section>`:stop?`<section>${heading}</section><section class="warning"><b>Stop use now</b><p>${safety}</p></section>`:brief?`<section>${heading}</section><section><p>${next}</p>What is the callout fee? Are the parts genuine or compatible? When could you finish?</section>`:result?
+ a?`<section>${heading}<p>${explanation}</p><b>${next}</b></section><section>${table}${detail}</section>`:
+ b?`<section>${drawing}</section><section>${heading}<p>${explanation}</p>${detail}<p>${next}</p></section>`:
+ `<section>${heading}<p>${explanation}</p>${gauge}<p>${next}</p>${detail}</section>`:
+ `<section>${b?drawing:heading}${!b?'<p>'+caseText+'</p>'+history:''}</section><section>${b?heading:''}<p><b>Have you noticed smoke, sparks, a burning smell or another danger?</b></p><div class="row">${link('stop','Smoke reported')}${link('result','No signs · See decision →',true)}</div></section>`
+ main.innerHTML=`<header><strong>FixFirst</strong>${a?'<div class="barcode" aria-hidden="true"></div><small>JOB № 027</small>':b?'<small>Home guide / 01</small>':'<small>Cost simulator · LKR</small>'}</header><article>${content}</article><footer>${result?link('entry','Review safety')+link('questions','Technician questions →',true):brief?link('result','Back to decision',true):stop?link('entry','Restart example',true):b&&!intro?link('entry','Review washer'):'<small>Sample answers · Nothing saved</small>'}</footer>`
+ document.title='FixFirst · '+k+' · '+title
+ if(change && c && result && [16,20,24].includes(pct))main.querySelector('[aria-pressed=true]').focus({preventScroll:true})
+ else {main.querySelector('h1').focus({preventScroll:true});scrollTo(0,0)}
+}
+main.onclick=e=>{if(e.target.dataset.state)location.hash='C/'+e.target.dataset.state}
+window.onhashchange=render
+render()
+</script></html>

@@ -1,0 +1,16 @@
+156.0.8078.79
+A 360 entry stop restart verdict sensitivity/details questions back OK
+A 390 entry stop restart verdict sensitivity/details questions back OK
+A 768 entry stop restart verdict sensitivity/details questions back OK
+A 1280 entry stop restart verdict sensitivity/details questions back OK
+A 1440 entry stop restart verdict sensitivity/details questions back OK
+B 360 entry stop restart verdict sensitivity/details questions back OK
+B 390 entry stop restart verdict sensitivity/details questions back OK
+B 768 entry stop restart verdict sensitivity/details questions back OK
+B 1280 entry stop restart verdict sensitivity/details questions back OK
+B 1440 entry stop restart verdict sensitivity/details questions back OK
+C 360 entry stop restart verdict sensitivity/details questions back OK
+C 390 entry stop restart verdict sensitivity/details questions back OK
+C 768 entry stop restart verdict sensitivity/details questions back OK
+C 1280 entry stop restart verdict sensitivity/details questions back OK
+C 1440 entry stop restart verdict sensitivity/details questions back OK
