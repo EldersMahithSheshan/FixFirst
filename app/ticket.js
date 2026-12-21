@@ -97,10 +97,13 @@ function checked(){
 }
 function resetView(){
  $('calculate').className='orange'
- $('calculate').textContent='Make job ticket →'
  const risk=$('safety').value, unsafe=risk&&risk!=='Clear'
  $('error').textContent=''
- $('warning').textContent=unsafe?'Safety stop · '+stop:''
+ $('warning').replaceChildren()
+ if(unsafe){
+  element('strong','! Safety stop',$('warning')).className='stamp S'
+  element('p',stop,$('warning'))
+ }
  $('photos').hidden=!!unsafe;$('photos').disabled=risk!=='Clear'
  $('calculate').hidden=!!unsafe
  ticket.replaceChildren();$('report').replaceChildren()
@@ -108,9 +111,6 @@ function resetView(){
  const top=element('div',undefined,ticket);top.className='strip'
  element('small','Job ticket · '+$('number').textContent,top)
  element('div',undefined,top).className='code'
- element('h2','Start with what you noticed',ticket)
- element('p','Enter the appliance details and check every warning sign. Use a delivered price or add the extras separately. Leave the repair quote blank if you’re waiting for one.',ticket)
- element('p','Planning life is an editable assumption. Optional costs default to zero. Cases stay unsaved until you choose Save case.',ticket)
 }
 function load(x,id=''){
  document.getElementById("status").textContent=''
@@ -118,7 +118,7 @@ function load(x,id=''){
  for(const key of Object.keys(fields))$(key).value=x[key]
  lastCurrency=x.currency
  $('number').textContent=String(serial++).padStart(4,'0')
- step=0;form.querySelectorAll('[type=checkbox]').forEach(c=>c.checked=false)
+ step=0;form.querySelectorAll('details').forEach(d=>d.open=false);form.querySelectorAll('[type=checkbox]').forEach(c=>c.checked=false)
  resetView()
  showStep()
  if(modal.open)modal.close()
@@ -189,9 +189,6 @@ function renderTicket(x){
  const r=decide(x)
  step=3;showStep();if(r.code==='S')return
  $('calculate').className=''
- $('calculate').textContent='View job ticket'
- ticket.querySelector('h2').remove()
- ticket.querySelectorAll('p').forEach(p=>p.remove())
  const fmt=n=>money(n,x.currency)
  const stamp=element('h2',titles[r.code],ticket);stamp.className='stamp '+r.code;stamp.dataset.symbol=({R:'✓',X:'↻',Q:'?',W:'◇',B:'≈'})[r.code]
  element('small',x.appliance+' · '+x.age+' years · '+x.warranty,ticket).className='subtitle'
@@ -201,7 +198,11 @@ function renderTicket(x){
   const ratio=known?percent(r.quote,r.total):'No quote'
   const age=percent(r.age,r.life)
   const reason=!known?'A repair quote is still missing.':r.quote*2n>=r.total?'The quote reaches at least half the replacement cost.':r.repeat?'Two or more recent major repairs raise the risk of repeated costs.':r.age*100n>=r.life*85n?'Age has reached 85% of the planning life.':r.code==='R'?'Both cost and age are within the repair limits.':'The quote or age exceeds the repair limits.'
-  element('p',reason+' About '+age+' of the assumed '+x.life+' years have elapsed.',ticket)
+  element('p',reason,ticket)
+  const facts=element('dl',undefined,ticket)
+  for(const [label,value] of [['Quote share',ratio],['Planning life used',age],['Planning ceiling',fmt(r.limit)]]){
+   const group=element('div',undefined,facts);element('dt',label,group);element('dd',value,group)
+  }
   analytics(x,r,fmt);const table=element('table',undefined,ticket)
   function row(label,value){const tr=element('tr',undefined,table);element('th',label,tr).scope='row';element('td',value,tr)}
   row('Repair quote',known?fmt(r.quote):'Pending')
@@ -226,7 +227,7 @@ function renderTicket(x){
  const actions=buttons(ticket)
  button(actions,'WhatsApp the brief',()=>handoff(x,'WhatsApp'),'green')
  button(actions,'Print job ticket',()=>{
-  const detail=ticket.querySelector('details'),prior=detail?.open
+  const detail=$('math'),prior=detail?.open
   if(detail)detail.open=true
   say('Print requested · Choose Save as PDF or download the brief.')
   window.print()
@@ -234,9 +235,7 @@ function renderTicket(x){
  })
  const extra=buttons(ticket)
  for(const name of ['Gmail','Email','Copy / download'])button(extra,name,()=>handoff(x,name==='Copy / download'?'local':name))
- const info=element('details',undefined,ticket)
- element('summary','Technician brief & questions',info)
- element('pre',brief(x),info)
+ 
  element('pre',brief(x),ticket).className='print'
  if(x.model){
   const links=buttons(ticket);links.classList.add('screen')
@@ -341,6 +340,8 @@ if(location.protocol!=='file:'){
  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>$('offline').textContent='Offline files ready.').catch(()=>$('offline').textContent='Offline cache unavailable.')
 }
 let step=0
+ticket.parentElement.prepend(ticket)
+$('controls').before($('back'))
 const sections=['first','fault','costs','report']
 const shapes=['M14 4h36v56H14zM14 26h36M21 13v7m0 13v9','M9 5h46v54H9zM9 18h46M17 11h7M32 24a14 14 0 1 0 .1 0','M4 11h56v26H4zM10 30h44M16 45l-4 9m20-9v12m16-12 4 9','M7 6h50v52H7zM15 23h34v26H15zM16 14h3m10 0h3m10 0h3']
 const cards=Object.keys(lives).map((name,i)=>{
@@ -375,8 +376,8 @@ const editors=slots.map((suffix,i)=>{
  })
  return {details,title}
 })
-editors[0].details.open=true
-const compare=element('section',undefined,$('comparison'))
+editors[0].details.open=false
+const compare=element('section')
 function compareQuotes(){
  compare.replaceChildren()
  const x=read()
@@ -386,7 +387,7 @@ function compareQuotes(){
   let total='No total'
   try{if(get('quote'))total=money(cents(get('quote')),x.currency)}catch{total='Check total'}
   const name=get('technician')||'Quote '+(i+1)
-  editors[i].title.textContent=(i?'Add / edit · ':'Selected · ')+name+' · '+total
+  editors[i].title.textContent=i?'Additional repair quote '+(i+1)+(get('quote')?' · '+total:''):'Repair quote (optional)'+(get('quote')?' · '+total:'')
   if(missing.length===quoteKeys.length)return
   element('strong',name+' · '+total,compare)
   element('p',quoteKeys.slice(1,-1).filter(get).map(k=>fields[k][0]+' '+get(k)).join(' · '),compare)
@@ -394,6 +395,9 @@ function compareQuotes(){
  })
  element('p','The first quote drives the ticket. Compare coverage, timing and fees as well as price. Breakdown amounts are included in the total.',compare)
 }
+const optional=fold($('costs'),'Delivery, installation, disposal & savings')
+optional.append($('extras'))
+$('costs').insertBefore(optional,$('comparison'))
 const checklist=element('details',undefined,$('costs'))
 element('summary','Replacement checklist',checklist)
 for(const name of ['Confirm delivered price and access','Confirm installation and warranty','Confirm old appliance removal and disposal']){
@@ -409,17 +413,22 @@ function showStep(){
  })
  cards.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===$('appliance').selectedIndex)))
  $('back').hidden=!step
- $('calculate').hidden=!!unsafe||step===3
- $('calculate').textContent=['Next · Fault & safety →',x.warranty==='Covered'?'Check warranty →':'Next · Costs & quotes →','Make job ticket →','Done'][step]
- $('files').hidden=step!==3&&!unsafe
- $('controls').hidden=!step&&!!unsafe
+ $('calculate').hidden=(!!unsafe&&step===1)||step===3
+ $('controls').hidden=step===3
+ ticket.hidden=step!==3
+ $('warning').hidden=step!==1
+ $('calculate').textContent='Continue →'
+ $('files').hidden=true
+ $('photos').hidden=true
+ $('examples').hidden=step!==0
+ document.querySelector('h1').hidden=step!==0
  if(step===2)compareQuotes()
 }
 function go(n){
  step=n;resetView();showStep()
  const dest=$(sections[n]);dest.tabIndex=-1;dest.focus({preventScroll:true});$('steps').scrollIntoView()
 }
-$('back').onclick=()=>go(step===3&&$('warranty').value==='Covered'?1:step-1)
+$('back').onclick=()=>go(step===3&&($('warranty').value==='Covered'||$('safety').value!=='Clear')?1:step-1)
 function advance(e){
  e.preventDefault()
  if(step===3)return
@@ -438,8 +447,18 @@ function advance(e){
  if(data){render(data);$('steps').scrollIntoView();ticket.focus({preventScroll:true})}
 }
 function analytics(x,r,fmt){
- const root=$('report')
+ const root=fold($('report'),'What-if calculator & outlook')
  element('h2','What if the quote changes?',root)
+ const custom=element('input',undefined,element('label','Try any repair amount ('+x.currency+')',root))
+ custom.id='scenario';custom.inputMode='decimal';custom.value=x.quote
+ custom.addEventListener('keydown',e=>{if(e.key==='Enter')e.preventDefault()})
+ custom.oninput=()=>{
+  try{
+   const quote=custom.value.trim()
+   const amount=cents(quote)
+   draw({amount,code:decide({...x,quote}).code})
+  }catch{out.textContent='Use a positive amount or zero, with up to two decimals and no commas.'}
+ }
  const out=element('div',undefined,root);out.setAttribute('aria-live','polite')
  const controls=buttons(root)
  const scenarios=r.range?[r.range[0],{amount:r.quote,code:r.code},r.range[1]]:[]
@@ -457,9 +476,9 @@ function analytics(x,r,fmt){
   element('p','Repair per remaining year · '+(v&&r.left?fmt(divide(v.amount*100n,r.left)):'Unavailable'),out)
   for(const [i,b] of [...controls.children].entries())b.setAttribute('aria-pressed',String(scenarios[i]===v))
  }
- scenarios.forEach((v,i)=>button(controls,['−20%','Quoted','+20%'][i],()=>draw(v)))
+ scenarios.forEach((v,i)=>button(controls,['−20%','Quoted','+20%'][i],()=>{custom.value=String(v.amount/100n)+'.'+String(v.amount%100n).padStart(2,'0');draw(v)}))
  draw(scenarios[1])
- element('p',r.range?'Try a scenario above. The job ticket and outlook keep your selected quote.':'Add a repair quote to try price changes.',root)
+ element('p',r.range?'Try a scenario above. The job ticket and outlook keep your selected quote.':'This estimate does not change your case.',root)
  element('h3','Planning outlook',root)
  element('p','Upfront repair vs full replacement less annual energy / water savings of '+fmt(cents(x.saving||'0'))+'. No further repairs, price changes or resale value assumed. Estimates only.',root)
  for(const n of [1,3,5]){
@@ -468,21 +487,57 @@ function analytics(x,r,fmt){
  }
 }
 
+function fold(parent,title){
+ const details=element('details',undefined,parent)
+ element('summary',title,details)
+ return details
+}
 function render(x){
  renderTicket(x)
- const code=decide(x).code
- if(code==='W')element('p',next.W,$('report'))
- if(code==='S')return
- const draft=element('textarea',undefined,element('label','Edit technician brief',$('report')))
- draft.rows=7;draft.value=brief(x)
- const sync=()=>{for(const pre of ticket.querySelectorAll('pre'))pre.textContent=draft.value}
+ const code=decide(x).code,root=$('report')
+ if(code==='S'){
+  ticket.querySelector('p').textContent=stop
+  return
+ }
+ const [actions,extra,links]=ticket.querySelectorAll('.buttons')
+ const recommendation=ticket.querySelector('p:last-of-type')
+ if(code!=='W'){
+  const math=fold(root,'Full maths & decision rules')
+  math.id='math'
+  const rules=ticket.querySelector('details')
+  math.append(ticket.querySelector('table'),ticket.querySelector('.limit'),...[...rules.querySelectorAll('p')])
+  rules.remove()
+  root.prepend(math)
+  const quotes=fold(root,'Compare technician quotes')
+  compareQuotes();quotes.append(compare)
+  button(quotes,'Edit or select quotes',()=>go(2))
+ }
+ const briefPanel=fold(root,'Edit brief, share & photo checklist')
+ briefPanel.id='brief'
+ if(code!=='W')briefPanel.append(recommendation)
+ const draft=element('textarea',undefined,element('label','Technician brief',briefPanel))
+ draft.rows=8;draft.value=brief(x)
+ const sync=()=>ticket.querySelector('.print').textContent=draft.value
  draft.oninput=sync
- button($('report'),'Draft quote clarification',()=>{
+ button(briefPanel,'Draft quote clarification',()=>{
   draft.value+='\nCould you clarify '+(x.technician||'this quote')+' ('+(x.quote?money(cents(x.quote),x.currency):'total pending')+')? Please confirm '+(quoteKeys.slice(1,-1).filter(k=>!x[k]).map(k=>fields[k][0]).join(', ')||'the terms in writing')+'.'
   sync();draft.focus()
  })
+ briefPanel.append(actions,extra)
+ button(briefPanel,'Photo checklist',()=>$('photos').click())
+ const files=fold(root,'Save, export & print')
+ files.id='storage'
+ button(files,'Save case',()=>$('save').click())
+ button(files,'Export JSON',()=>$('export').click())
+ files.append(actions.lastElementChild)
+ if(links)files.append(links)
+ button(ticket,code==='Q'?'Prepare quote request':code==='W'?'Prepare provider brief':'Review technician brief',()=>{
+  briefPanel.open=true;draft.focus();draft.scrollIntoView({block:'center'})
+ },'mainAction '+code)
+
 }
-const samples=button(document.querySelector('.intro'),'Six examples',()=>{
+const examples=element('div',undefined,document.querySelector('.intro'));examples.id='examples';examples.append($('example'))
+const samples=button($('examples'),'Six examples',()=>{
  const panel=dialog('Fictional examples')
  for(const [code,patch] of Object.entries({R:{},X:{age:'11',quote:'145000'},B:{quote:'110000'},W:{warranty:'Covered'},Q:{quote:''},S:{safety:'Smoke'}})){
   button(panel,titles[code],()=>{
@@ -493,3 +548,4 @@ const samples=button(document.querySelector('.intro'),'Six examples',()=>{
  }
 })
 load(blank)
+

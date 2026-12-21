@@ -105,3 +105,73 @@ progress{display:block;width:100%;height:26px;accent-color:#166258;margin:6px 0 
  #worksheet:has(#report:not([hidden])) #controls{position:static}
 }
 #report label:has(progress){display:block}
+/* Single reading column. The ticket appears only after intake. */
+.wrap{max-width:760px}
+.bar{padding:10px 0}
+.intro{margin:24px 0 18px}
+h1{font-size:clamp(30px,4vw,45px);letter-spacing:-.05em}
+#examples{display:flex;gap:10px;flex-wrap:wrap}
+.intro button{font-size:14px;padding:6px 0}
+.layout{display:block}
+article{position:static;max-width:none;padding:24px 30px 32px}
+#steps{margin-bottom:18px}
+#steps li{font-size:14px}
+legend{font-size:22px}
+legend i{display:none}
+#cards{grid-template-columns:repeat(2,1fr)}
+#cards button{display:flex;align-items:center;gap:14px;text-align:left;padding:12px}
+#cards svg{width:40px;margin:0;flex-shrink:0}
+#controls{justify-content:flex-end;margin-top:10px}
+#controls button{flex:none;min-width:190px}
+#back{border:0;text-decoration:underline;padding-left:0;margin-top:6px}
+#report{margin-top:20px}
+#report details,#costs details{margin:0;padding:3px 0}
+summary{font-size:16px;line-height:1.45}
+#report details[open],#costs details[open]{padding-bottom:18px}
+#report details button{margin:6px 4px 6px 0}
+#report textarea{min-height:220px}
+#report h2{font-size:19px}
+#ticket dl{display:flex;gap:16px;flex-wrap:wrap;margin:20px 0}
+#ticket dl div{flex:auto}
+dt{font-size:14px;color:#535851}
+dd{font:bold 21px monospace;margin:4px 0}
+.stamp{font-size:clamp(23px,3vw,32px);margin:4px 0 18px}
+.mainAction{background:var(--ink);color:white;margin-top:8px;padding:12px 22px}
+.mainAction.R{background:#00655d}.mainAction.X{background:#b23728}.mainAction.W{background:#154ea2}.mainAction.Q{background:#6631ad}.mainAction.B{background:#855000}
+.mainAction:hover{color:white;filter:brightness(.9)}
+#report .green{background:#202520;color:white}
+#report .limit{background:transparent;border-left:2px solid #73766e}
+footer{margin-top:22px}
+#chips button{font-size:14px;font-weight:normal;flex:none}
+#chips{gap:8px}
+#hazards{font-size:15px}
+#warning:not(:empty){color:#202520;background:#fff}
+@media screen and (max-width:700px){
+.bar{justify-content:space-between;gap:4px}
+.brand{font-size:21px}.brand b{font-size:17px}
+nav{width:auto}
+#steps li{font-size:12px}
+#steps li:before{display:block}
+#cards,.fields,.pair{grid-template-columns:1fr}
+#cards button{padding:8px 12px}
+#cards svg{width:32px}
+#controls{position:sticky;bottom:0}
+#controls button{width:100%}
+#ticket dl{display:block}
+#ticket dl div{display:flex;justify-content:space-between;align-items:center;gap:8px}
+dd{font-size:17px}
+article{padding:18px 16px 26px}
+.mainAction{width:100%}
+#chips button{padding:6px 10px}
+#report details button{max-width:100%}
+#worksheet :is(input,select,summary,button){scroll-margin-bottom:90px}
+}
+@media print{
+#worksheet,#report,#math{display:block!important}
+#worksheet>:not(#report),#report>:not(#math){display:none!important}
+}
+@media screen and (max-width:700px){
+ .mainAction{position:sticky;bottom:12px}
+ #controls{padding:8px 0}
+ #worksheet :is(input,select,button,textarea,summary){scroll-margin-block:100px}
+}

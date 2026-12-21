@@ -1,0 +1,11 @@
+quote [ '29.99', '30', '30.01' ] undefined RRB
+quote [ '49.99', '50', '50.01' ] undefined BXX
+age [ '5.99', '6', '6.01' ] undefined RRB
+age [ '8.49', '8.5', '8.51' ] undefined BXX
+quote [ '24.99', '25', '25.01' ] { repairs: '2' } BXX
+quote [ '29.99', '30', '30.01' ] { age: '9' } BXX
+quote [ '0', '20', '' ] undefined RRQ
+life [ '9', '10', '11' ] undefined BRR
+safety, warranty, unknown quote, totals, sensitivity, invalid values, money, fridge OK
+Form repeat label, exhausted life and zero age OK
+incomplete safety, outlook limits, repeat precedence OK
