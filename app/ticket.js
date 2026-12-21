@@ -7,13 +7,13 @@ const stop='Stop using the appliance. Contact a qualified professional or the re
 const titles={S:'Safety stop',W:'Warranty first',Q:'Get a quote first',R:'Repair likely',B:'Borderline — get a second quote',X:'Replace likely'}
 const next={W:'Check your own warranty documents and contact your provider before approving work.',Q:'Request an itemised fixed quote before deciding.',R:'Confirm the fixed price and repair warranty before deciding.',B:'Compare a second written quote, including fees and warranty.',X:'Compare delivered prices and confirm removal of the old appliance before deciding.'}
 const fields={
- appliance:['Appliance',Object.keys(lives)],model:['Brand / model (optional)'],
+ appliance:['Appliance',['',...Object.keys(lives)]],model:['Brand / model (optional)'],
  age:['Age in years','decimal'],warranty:['Warranty',['','Expired','Covered','Unsure']],
- repairs:['Major repairs in past 2 years',['','0','1','2 or more']],urgency:['Needed',['Today','This week','Flexible']],
+ repairs:['Major repairs in past 2 years',['','0','1','2 or more']],urgency:['Needed',['','Today','This week','Flexible']],
  symptom:['Main symptom','text',1],started:['When did it start?'],errorCode:['Error code (optional)'],
  safety:['Any warning signs? Check the full list.',risks,1],
  access:['Access notes (optional)','text',1],
- currency:['Currency',['LKR','USD','EUR','GBP','INR','AUD']],life:['Planning life (years, estimate)','decimal'],
+ currency:['Currency',['','LKR','USD','EUR','GBP','INR','AUD']],life:['Planning life (years, estimate)','decimal'],
  quote:['Total repair quote (optional)','decimal'],price:['Replacement price','decimal'],
  delivery:['Delivery','decimal'],install:['Installation','decimal'],disposal:['Disposal','decimal'],
  callout:['Callout','decimal'],parts:['Parts','decimal'],labour:['Labour','decimal'],months:['Repair warranty (months)','numeric'],saving:['Annual energy / water saving','decimal']
@@ -21,6 +21,7 @@ const fields={
 const quoteKeys=['quote','callout','parts','labour','months','timing','notes','technician']
 Object.assign(fields,{technician:['Technician label'],timing:['Completion time'],notes:['Quote notes','text',1]})
 for(const suffix of ['B','C'])for(const k of quoteKeys)fields[k+suffix]=fields[k]
+fields.ack=['I checked the unusually high annual saving',['','yes'],1]
 const amounts=['quote','price','delivery','install','disposal','callout','parts','labour','saving']
 for(const suffix of ['B','C'])for(const k of ['quote','callout','parts','labour'])amounts.push(k+suffix)
 function element(tag,text,parent){
@@ -36,22 +37,22 @@ function button(parent,text,action,style=''){
 }
 function buttons(parent){const row=element('div',undefined,parent);row.className='buttons';return row}
 for(const [key,[label,type,wide]] of Object.entries(fields)){
- const group=key==='currency'||key==='life'||['price','quote'].includes(key)?'prices':amounts.includes(key)||key==='months'?'extras':'info'
+ const group=key==='ack'?'extras':key==='currency'||key==='life'||['price','quote'].includes(key)?'prices':amounts.includes(key)||key==='months'?'extras':'info'
  const l=element('label',label,$(group))
  if(wide)l.className='wide'
  const select=Array.isArray(type)
  const input=element(select?'select':'input',undefined,l)
  input.id=input.name=key
- if(['age','symptom','warranty','repairs','started','safety','life'].includes(key))input.setAttribute('aria-required','true')
+ if(['age','symptom','warranty','repairs','started','safety','life','price','urgency','currency'].includes(key))input.setAttribute('aria-required','true')
  if(key==='safety')input.setAttribute('aria-describedby','hazards')
- if(select)for(const value of type)input.add(new Option(value==='Clear'?'None of these signs':value||'Choose…',value))
- else {input.inputMode=type||'text';input.maxLength=key==='symptom'?180:80}
+ if(select)for(const value of type)input.add(new Option(value==='yes'?'Yes, I confirm':value==='Clear'?'None of these signs':value||'Choose…',value))
+ else {input.inputMode=type||'text'}
  if(group==='extras')input.placeholder='Optional'
 }
 const hazardList=element('div',risks.slice(2).join(' · '))
 hazardList.className='wide';hazardList.id='hazards'
 $('safety').parentElement.before(hazardList)
-const read=()=>Object.fromEntries(Object.keys(fields).map(k=>[k,$(k).value.trim()]))
+const read=()=>Object.fromEntries(Object.keys(fields).map(k=>[k,$(k).value]))
 const blank={...read(),life:'12'}
 let current='',dirty=false,timer,serial=1,lastCurrency='LKR'
 function say(message){
@@ -70,31 +71,114 @@ function dialog(title){
  return $('panel')
 }
 $('close').onclick=()=>modal.close()
-function validate(x){
- if(!x||typeof x!=='object'||Object.keys(x).length!==Object.keys(fields).length)throw Error('Invalid case structure.')
- for(const [key,[label,type]] of Object.entries(fields)){
-  const value=x[key]
-  if(typeof value!=='string'||value.length>(key==='symptom'?180:80)||value!==value.trim()||/[\u0000-\u001f]/.test(value)||(Array.isArray(type)&&!type.includes(value)))throw Error('Invalid '+label)
+const starts=['Today','Yesterday','This week','This month','Longer','Unsure']
+const times=['Today','Tomorrow','This week','Next week','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday','Unsure']
+for(const [k,list] of [['started',starts],...['','B','C'].map(s=>['timing'+s,times])]){
+ const options=element('datalist',undefined,form);options.id=k+'Options'
+ for(const choice of list)options.append(new Option(choice,choice))
+ $(k).setAttribute('list',options.id)
+ $(k).placeholder=k==='started'?'Today or YYYY-MM-DD':'e.g. 2 days'
+}
+const stages=[['appliance','model','age','warranty','repairs','urgency'],['symptom','started','errorCode','access','safety']]
+stages.push(Object.keys(fields).filter(k=>!stages.flat().includes(k)))
+$('currency').options[0].textContent='Choose currency (LKR first)'
+const touched=new Set()
+const illegal=/[\p{Cc}\p{Cs}\u202a-\u202e\u2066-\u2069]/u
+const words=new Intl.Segmenter(undefined,{granularity:'word'})
+function meaningful(v,max){
+ return v.length<=max&&!illegal.test(v)&&! /^(?:(?:abc|test|xyz|asdf|123)[\s.!?]*)+$/i.test(v)&& (v.match(/\p{L}/gu)||[]).length>=2
+}
+function normalizeMoney(v){
+ if(!/^(?:\d{1,12}|\d{1,3}(?:,\d{3}){1,3})(?:\.\d{1,2})?$/.test(v))throw Error('Use up to 12 digits, no minus sign and at most two decimals.')
+ return v.replaceAll(',','')
+}
+function dateOK(v){
+ if(!/^[1-9]\d{3}-\d\d-\d\d$/.test(v))return false
+ const d=new Date(v+'T00:00:00')
+ return d<=new Date()&&d.getDate()===Number(v.slice(-2))
+}
+function audit(raw,active=false){
+ const x={...raw},errors={}
+ const fail=(k,msg)=>errors[k]??=msg
+ const skip=x.warranty==='Covered'||x.safety!=='Clear'
+ if(active&&skip)for(const k of stages[2])x[k]=''
+ for(const [k,[label,choices]] of Object.entries(fields)){
+  if(typeof x[k]!=='string'||illegal.test(x[k])||x[k].length>500){fail(k,'Remove control characters or excess text.');x[k]=''}
+  x[k]=x[k].trim()
+  if(Array.isArray(choices)&&(!choices.includes(x[k])||(!x[k]&&k!=='ack'&&!(skip&&k==='currency'))))fail(k,'Choose '+label.toLowerCase()+'.')
  }
- for(const suffix of ['B','C'])if(x['months'+suffix]&&!/^\d{1,3}$/.test(x['months'+suffix]))throw Object.assign(Error('Use whole warranty months.'),{key:'months'+suffix})
- const fail=(key,msg)=>{throw Object.assign(Error(fields[key][0]+' — '+msg),{key})}
- for(const key of ['safety','age','warranty','repairs','symptom','started'])if(!x[key])fail(key,'please enter or select a value.')
- for(const key of [...amounts,'age','life']){
-  if(!x[key])continue
-  try{cents(x[key])}catch{fail(key,'use up to 12 digits and two decimal places, without commas or minus signs.')}
+ if(!/^\d{1,2}(\.\d)?$/.test(x.age)||Number(x.age)>50)fail('age','Enter 0–50 years with at most one decimal.')
+ if((!skip||x.life)&&(!/^\d{1,2}(\.\d{1,2})?$/.test(x.life)||Number(x.life)<5||Number(x.life)>25))fail('life','Enter 5–25 years, up to two decimals.')
+ if(x.model&&(!/^[\p{L}\p{M}\p{N} /-]{2,60}$/u.test(x.model)||(x.model.match(/[\p{L}\p{N}]/gu)||[]).length<2))fail('model','Use 2–60 letters or digits with spaces, / or -.')
+ const parts=[...words.segment(x.symptom)].filter(w=>w.isWordLike&&/\p{L}/u.test(w.segment))
+ if(!meaningful(x.symptom,180)||(!['Noisy','Leaking'].includes(x.symptom)&&parts.length<2))fail('symptom','Choose a symptom or describe it in two words or more, up to 180 characters.')
+ if(!starts.includes(x.started)&&!dateOK(x.started))fail('started','Choose Today, Yesterday, This week, This month, Longer, Unsure or a past or current date (YYYY-MM-DD).')
+ if(x.errorCode&&!/^(?=.*[\p{L}\p{N}])[\p{L}\p{N}-]{1,20}$/u.test(x.errorCode))fail('errorCode','Use up to 20 letters, digits or hyphens.')
+ if(x.access&&!meaningful(x.access,180))fail('access','Describe access in up to 180 characters.')
+ const values={}
+ for(const k of amounts){
+  values[k]=0n
+  if(x[k])try{x[k]=normalizeMoney(x[k]);values[k]=cents(x[k])}catch(e){fail(k,e.message)}
  }
- if(cents(x.age)>10000n)fail('age','enter 0 to 100 years.')
- if(!x.life||cents(x.life)<100n||cents(x.life)>10000n)fail('life','enter 1 to 100 years.')
- if(x.months&&!/^\d{1,3}$/.test(x.months))fail('months','enter whole months, 0 to 999.')
- if(x.safety==='Clear'&&x.warranty!=='Covered'&&(!x.price||!cents(x.price)))fail('price','enter a price above zero.')
+ if((!skip||x.price)&&!values.price)fail('price','Enter a replacement price above zero.')
+ if(values.saving>values.price&&x.ack!=='yes')fail('ack','Confirm the annual saving exceeds the replacement price.')
+ for(const s of slots){
+  const q='quote'+s,v=k=>x[k+s]
+  if(!v('quote')&&quoteKeys.some(v))fail(q,'Enter the total or clear these quote details.')
+  if(v('quote')&&!values[q])fail(q,'Use a positive total or leave the quote blank.')
+  if(values['parts'+s]+values['labour'+s]+values['callout'+s]>values[q])fail(q,'The breakdown exceeds this total. Check fees, parts and labour.')
+  if(v('months')&&(!/^\d{1,3}$/.test(v('months'))||Number(v('months'))>120))fail('months'+s,'Enter 0–120 whole months.')
+  if(v('timing')&&!times.includes(v('timing'))&&!/^[1-9]\d{0,2} (hours?|days?|weeks?|months?)$/i.test(v('timing')))fail('timing'+s,'Choose a time or enter a duration like 2 days.')
+  for(const [k,max] of [['technician',60],['notes',180]])if(v(k)&&!meaningful(v(k),max))fail(k+s,'Use meaningful text up to '+max+' characters.')
+ }
+ return {x,errors,high:values.saving>values.price}
+}
+function validate(raw){
+ if(!raw||typeof raw!=='object'||Array.isArray(raw)||Object.keys(raw).length!==Object.keys(fields).length||!Object.keys(fields).every(k=>Object.hasOwn(raw,k)))throw Error('Invalid structure')
+ const {x,errors}=audit(raw)
+ if(Object.keys(errors).length)throw Error(Object.values(errors)[0])
+ return x
+}
+let errorSerial=0
+function inline(input,message){
+ if(!message&&!input.dataset.err)return
+ if(!input.dataset.err){
+  const hint=element('span');hint.id='issue'+(++errorSerial);hint.className='issue';hint.hidden=true
+  const anchor=(input.parentElement===$('cards')?$('cards'):input);anchor.after(hint);input.dataset.err=hint.id
+  input.setAttribute('aria-describedby',((input.getAttribute('aria-describedby')||'')+' '+hint.id).trim())
+ }
+ const hint=$(input.dataset.err)
+ hint.hidden=!message;hint.textContent=message?'! '+message:''
+ input.setAttribute('aria-invalid',String(Boolean(message)))
+}
+function refresh(submit=false){
+ const {x,errors,high}=audit(read(),true)
+ $('ack').parentElement.hidden=!high
+ if(high)$('ack').parentElement.firstChild.textContent='Confirm annual savings of '+x.saving+' exceed the replacement price of '+(x.price||'0')+'.'
+ const keys=stages[step]||[]
+ const wrong=keys.filter(k=>errors[k])
+ for(const k of keys){
+  if(submit)touched.add(k)
+  if(touched.has(k))inline(k==='appliance'?cards[0]:$(k),errors[k])
+ }
+ if(submit&&wrong.length){
+  $('error').textContent='Check '+wrong.length+' highlighted field'+(wrong.length===1?'':'s')+'.'
+  const input=wrong[0]==='appliance'?cards[0]:$(wrong[0])
+  const details=input.closest('details');if(details)details.open=true
+  input.focus();input.scrollIntoView({block:'center'})
+  return
+ }
  return x
 }
 function checked(){
- try{return validate(read())}catch(e){
-  $('error').textContent=e.message
-  if(e.key){const input=$(e.key);const details=input.closest('details');if(details)details.open=true;input.focus()}
- }
+ const {errors,x}=audit(read(),true)
+ if(Object.keys(errors).length||x.safety!=='Clear')return
+ return x
 }
+form.addEventListener('focusout',e=>{
+ const k=e.target.id
+ if(Object.hasOwn(fields,k)){touched.add(k);refresh()}
+})
 function resetView(){
  $('calculate').className='orange'
  const risk=$('safety').value, unsafe=risk&&risk!=='Clear'
@@ -114,6 +198,7 @@ function resetView(){
 }
 function load(x,id=''){
  document.getElementById("status").textContent=''
+ touched.clear();form.querySelectorAll('[data-err]').forEach(n=>inline(n,''))
  current=id;dirty=false
  for(const key of Object.keys(fields))$(key).value=x[key]
  lastCurrency=x.currency
@@ -132,18 +217,19 @@ form.oninput=e=>{
   amounts.forEach(k=>$(k).value='');lastCurrency=e.target.value
  }
  if(e.target.id==='appliance'){$('life').value=lives[e.target.value];if($('safety').value==='Clear')$('safety').value=''}
+ if(['price','saving','currency','delivery','install','disposal'].includes(e.target.id))$('ack').value=''
  dirty=true;resetView();showStep()
 }
 $('fresh').onclick=()=>{if(discard()){load(blank);cards[0].focus();say('New unsaved case')}}
 $('example').onclick=()=>{
  if(!discard())return
- load({...blank,model:'Double-door fridge',age:'11',warranty:'Expired',repairs:'0',urgency:'This week',symptom:'Not cooling, motor runs constantly',started:'Yesterday',safety:'Clear',quote:'145000',price:'285000'})
+ load({...blank,appliance:'Fridge',currency:'LKR',model:'Double-door fridge',age:'11',warranty:'Expired',repairs:'0',urgency:'This week',symptom:'Not cooling, motor runs constantly',started:'Yesterday',safety:'Clear',quote:'145000',price:'285000'})
  dirty=true;render(read())
  ticket.querySelector('.strip small').textContent='Example · '+$('number').textContent
  if(matchMedia('(max-width:900px)').matches)ticket.scrollIntoView()
 }
 function brief(x){
- const q=x.quote?money(cents(x.quote),x.currency):'Requested in '+x.currency
+ const q=x.warranty==='Covered'?'Check coverage first':x.quote?money(cents(x.quote),x.currency):'Requested in '+x.currency
  return [
   x.appliance+' · '+(x.model||'Model unknown')+' · '+x.age+' years old',
   x.symptom+' · Started '+x.started+(x.errorCode?' · Code '+x.errorCode:''),
@@ -158,31 +244,71 @@ function download(name,data,type='text/plain'){
  const a=element('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click()
  setTimeout(()=>URL.revokeObjectURL(a.href),30000);say('Download requested · '+name)
 }
+function briefError(v){
+ return meaningful(v.replace(/\r?\n/g,' '),4000)&&v.length<=4000?'':'Enter a meaningful brief up to 4,000 characters. Use line breaks only.'
+}
+function checkDraft(){
+ const area=document.querySelector('#report textarea')
+ if(!area||!checked())return false
+ const msg=briefError(area.value)
+ inline(area,msg)
+ if(msg){area.closest('details').open=true;area.focus()}
+ return !msg
+}
 function handoff(x,provider,draft=document.querySelector('#report textarea')?.value??brief(x)){
+ if(!checkDraft())return
  const p=dialog('Review '+provider+' brief')
- element('p',provider==='local'?'Copy or download locally. No photos attached.':'Only continue if you want to share this text with '+provider+'. No photos attached. Attach any safe photos yourself.',p)
- let text=draft
+ element('p',provider==='local'?'Copy or download locally. No photos attached.':'Opening shares this text with '+provider+'. Attach photos manually.',p)
  const area=element('textarea',undefined,element('label','Brief to share',p))
- area.oninput=()=>text=area.value;area.rows=9;area.value=text
- let recipient
- if(!['WhatsApp','local'].includes(provider)){
-  recipient=element('input',undefined,element('label','Technician email (optional)',p))
-  recipient.type='email';recipient.autocomplete='off';recipient.maxLength=200
+ area.rows=7;area.value=draft
+ let text,recipient,name
+ const phone=provider==='WhatsApp'
+ const tests=new Map([[area,()=>briefError(area.value)]])
+ if(provider!=='local'){
+  name=element('input',undefined,element('label','Recipient name (optional greeting)',p))
+  name.id='recipientName';name.autocomplete='off'
+  tests.set(name,()=>name.value&&(!meaningful(name.value.trim(),60)||! /^(?=.*\p{L})[\p{L}\p{M} .’'-]+$/u.test(name.value))?'Enter a name up to 60 characters.':'')
+  recipient=element('input',undefined,element('label',phone?'Phone with country code (optional)':'Technician email (optional)',p))
+  recipient.type=phone?'tel':'email';recipient.autocomplete='off'
+  tests.set(recipient,()=>{
+   const v=recipient.value
+   if(!v)return ''
+   if(phone)return /^\+?[1-9]\d{6,14}$/.test(v)?'':'Use 7–15 digits with country code and an optional leading +.'
+   return recipient.validity.valid&&v.length<=254&&v.split('@')[0].length<=64&&!/(^\.|\.\.|\s|\.@)/.test(v)&&/@[^@]+\.[a-z]{2,63}$/i.test(v)?'':'Enter a valid email such as tech@example.org.'
+  })
+ }
+ const greeting=element('p','',p)
+ for(const [node,check] of tests){
+  node.onblur=()=>inline(node,check())
+  node.oninput=()=>{
+   if(node.dataset.err)inline(node,check())
+   greeting.textContent=name?.value?'Greeting added before the brief: Hello '+name.value.trim()+',':''
+  }
+ }
+ function ready(){
+  if(!checked())return false
+  for(const [node,check] of tests){
+   const msg=check();inline(node,msg)
+   if(msg){node.focus();return false}
+  }
+  text=(name?.value?'Hello '+name.value.trim()+',\n':'')+area.value
+  return true
  }
  const row=buttons(p)
  if(provider!=='local')button(row,'Open '+provider,()=>{
-  if(recipient&&!recipient.reportValidity())return
-  const to=encodeURIComponent(recipient?.value||''),body=encodeURIComponent(text)
-  const url=provider==='WhatsApp'?'https://wa.me/?text='+body:provider==='Gmail'?'https://mail.google.com/mail/?view=cm&fs=1&to='+to+'&su=Appliance%20quote&body='+body:'mailto:'+to+'?subject=Appliance%20quote&body='+body
+  if(!ready())return
+  const to=encodeURIComponent(recipient.value),body=encodeURIComponent(text)
+  const url=phone?'https://wa.me/'+recipient.value.replace(/^\+/,'')+'?text='+body:provider==='Gmail'?'https://mail.google.com/mail/?view=cm&fs=1&to='+to+'&su=Appliance%20quote&body='+body:'mailto:'+to+'?subject=Appliance%20quote&body='+body
   say('Open requested. Nothing sent by FixFirst. If it fails, copy or download below.')
   window.open(url,'_blank','noopener,noreferrer')
  },'green')
  button(row,'Copy brief',async()=>{
+  if(!ready())return
   try{await navigator.clipboard.writeText(text);say('Brief copied.')}
   catch{area.focus();area.select();say('Copy unavailable. Copy the selected text or download it.')}
  })
- button(row,'Download text',()=>download('brief.txt',text))
- button(row,'Download Markdown',()=>download('brief.md','# Appliance quote\n\n'+text.split('\n').map(s=>'    '+s).join('\n'),'text/markdown'))
+ button(row,'Download text',()=>ready()&&download('brief.txt',text))
+ button(row,'Download Markdown',()=>ready()&&download('brief.md','# Appliance quote\n\n'+text.split('\n').map(s=>'    '+s).join('\n'),'text/markdown'))
 }
 function renderTicket(x){
  resetView()
@@ -227,6 +353,7 @@ function renderTicket(x){
  const actions=buttons(ticket)
  button(actions,'WhatsApp the brief',()=>handoff(x,'WhatsApp'),'green')
  button(actions,'Print job ticket',()=>{
+  if(!checkDraft())return
   const detail=$('math'),prior=detail?.open
   if(detail)detail.open=true
   say('Print requested · Choose Save as PDF or download the brief.')
@@ -240,7 +367,7 @@ function renderTicket(x){
  if(x.model){
   const links=buttons(ticket);links.classList.add('screen')
   for(const term of ['manual','parts'])button(links,'Search '+term+'',()=>{
-   if(confirm('Send the model “'+x.model+'” to Google for a '+term+' search? Compatibility and availability are unverified.')){
+   if(checkDraft()&&confirm('Send the model “'+x.model+'” to Google for a '+term+' search? Compatibility and availability are unverified.')){
     window.open('https://www.google.com/search?q='+encodeURIComponent(x.model+' '+term),'_blank','noopener,noreferrer');say('Search requested. Check your pop-up settings if blocked.')
    }
   })
@@ -249,7 +376,7 @@ function renderTicket(x){
 form.onsubmit=advance
 $('photos').onclick=()=>{
  const x=read()
- if(x.safety!=='Clear')return
+ if(x.safety!=='Clear'||!checked())return
  const p=dialog(x.appliance+' photo checklist')
  element('p','Only if already safe and visible. Attach manually in your chosen app. Nothing here uploads or saves photos.',p)
  const specific={Fridge:'Visible frost or ice',Oven:'Visible door damage','Washing machine':'Visible water marks','Air conditioner':'Visible ice or water marks'}
@@ -265,6 +392,7 @@ $('photos').onclick=()=>{
 }
 const key='fixfirst.v1'
 function migrate(data){
+ if(data&&Object.keys(data).length===Object.keys(blank).length-1&&Object.keys(blank).every(k=>k==='ack'||Object.hasOwn(data,k)))return {...data,ack:''}
  if(data&&Object.keys(data).length===23&&Object.keys(blank).slice(0,23).every(k=>Object.hasOwn(data,k)))return {...blank,...data}
  return data
 }
@@ -272,17 +400,27 @@ function storage(action){
  try{
   const rows=JSON.parse(localStorage.getItem(key)||'[]')
   if(!Array.isArray(rows))throw Error()
-  for(const row of rows){row.data=validate(migrate(row.data));if(typeof row.id!=='string')throw Error()}
-  action(rows)
+  const valid=[]
+  for(const row of rows){
+   try{const data=validate(migrate(row.data));if(typeof row.id==='string')valid.push({id:row.id,data})}catch{}
+  }
+  if(valid.length!==rows.length)say('Some older records need correction. Their original data remains in this browser.')
+  action(valid)
  }catch{say('Local cases unavailable. Export JSON to keep your work.')}
 }
-function write(rows){localStorage.setItem(key,JSON.stringify(rows))}
+function write(rows){
+ const preserved=JSON.parse(localStorage.getItem(key)||'[]').filter(row=>{
+  try{validate(migrate(row.data));return typeof row.id!=='string'}catch{return true}
+ })
+ localStorage.setItem(key,JSON.stringify([...rows,...preserved]))
+}
 $('save').onclick=()=>{
  const data=checked();if(!data)return
  storage(rows=>{
   const id=current||crypto.randomUUID()
   write([{data,id},...rows.filter(r=>r.id!==id)])
-  current=id;dirty=false;say('Saved in this browser.')
+  touched.clear();form.querySelectorAll('[data-err]').forEach(n=>inline(n,''))
+ current=id;dirty=false;say('Saved in this browser.')
  })
 }
 $('export').onclick=()=>{
@@ -385,7 +523,7 @@ function compareQuotes(){
   const get=k=>x[k+suffix]
   const missing=quoteKeys.filter(k=>!get(k)).map(k=>fields[k][0].replace(' (optional)',''))
   let total='No total'
-  try{if(get('quote'))total=money(cents(get('quote')),x.currency)}catch{total='Check total'}
+  try{if(get('quote'))total=money(cents(normalizeMoney(get('quote'))),x.currency)}catch{total='Check total'}
   const name=get('technician')||'Quote '+(i+1)
   editors[i].title.textContent=i?'Additional repair quote '+(i+1)+(get('quote')?' · '+total:''):'Repair quote (optional)'+(get('quote')?' · '+total:'')
   if(missing.length===quoteKeys.length)return
@@ -411,7 +549,7 @@ function showStep(){
   const li=$('steps').children[i]
   if(i===step)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current')
  })
- cards.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===$('appliance').selectedIndex)))
+ cards.forEach((b,i)=>b.setAttribute('aria-pressed',String(i+1===$('appliance').selectedIndex)))
  $('back').hidden=!step
  $('calculate').hidden=(!!unsafe&&step===1)||step===3
  $('controls').hidden=step===3
@@ -423,6 +561,7 @@ function showStep(){
  $('examples').hidden=step!==0
  document.querySelector('h1').hidden=step!==0
  if(step===2)compareQuotes()
+ refresh()
 }
 function go(n){
  step=n;resetView();showStep()
@@ -432,17 +571,10 @@ $('back').onclick=()=>go(step===3&&($('warranty').value==='Covered'||$('safety')
 function advance(e){
  e.preventDefault()
  if(step===3)return
- const x=read()
- if(step===0){
-  try{if(cents(x.age)>10000n)throw Error()}catch{$('error').textContent='Enter age from 0 to 100 years.';$('age').focus();return}
-  for(const k of ['warranty','repairs'])if(!x[k]){$('error').textContent='Choose '+fields[k][0].toLowerCase()+'.';$(k).focus();return}
-  go(1);return
- }
- if(step===1){
-  for(const k of ['symptom','started','safety'])if(!x[k]){$('error').textContent='Complete '+fields[k][0]+'.';$(k).focus();return}
-  if(x.safety!=='Clear')return
-  if(x.warranty!=='Covered'){go(2);return}
- }
+ if(step===1&&$('safety').value&&$('safety').value!=='Clear')return
+ const x=refresh(true)
+ if(!x)return
+ if(step===0||step===1&&x.warranty!=='Covered'){go(step+1);return}
  const data=checked()
  if(data){render(data);$('steps').scrollIntoView();ticket.focus({preventScroll:true})}
 }
@@ -454,15 +586,16 @@ function analytics(x,r,fmt){
  custom.addEventListener('keydown',e=>{if(e.key==='Enter')e.preventDefault()})
  custom.oninput=()=>{
   try{
-   const quote=custom.value.trim()
+   const quote=normalizeMoney(custom.value.trim());if(!cents(quote))throw Error();inline(custom,'')
    const amount=cents(quote)
    draw({amount,code:decide({...x,quote}).code})
-  }catch{out.textContent='Use a positive amount or zero, with up to two decimals and no commas.'}
+  }catch{out.replaceChildren();inline(custom,'Enter a positive quote with up to two decimals.')}
  }
  const out=element('div',undefined,root);out.setAttribute('aria-live','polite')
  const controls=buttons(root)
  const scenarios=r.range?[r.range[0],{amount:r.quote,code:r.code},r.range[1]]:[]
  function draw(v){
+  inline(custom,'')
   out.replaceChildren()
   const pair=element('div',undefined,out);pair.className='pair'
   for(const [name,value] of [['Repair',v?fmt(v.amount):'Pending'],['Replace',fmt(r.total)]]){
@@ -493,6 +626,7 @@ function fold(parent,title){
  return details
 }
 function render(x){
+ x=validate(x)
  renderTicket(x)
  const code=decide(x).code,root=$('report')
  if(code==='S'){
@@ -518,7 +652,8 @@ function render(x){
  const draft=element('textarea',undefined,element('label','Technician brief',briefPanel))
  draft.rows=8;draft.value=brief(x)
  const sync=()=>ticket.querySelector('.print').textContent=draft.value
- draft.oninput=sync
+ draft.onblur=()=>inline(draft,briefError(draft.value))
+ draft.oninput=()=>{sync();if(draft.dataset.err)draft.onblur()}
  button(briefPanel,'Draft quote clarification',()=>{
   draft.value+='\nCould you clarify '+(x.technician||'this quote')+' ('+(x.quote?money(cents(x.quote),x.currency):'total pending')+')? Please confirm '+(quoteKeys.slice(1,-1).filter(k=>!x[k]).map(k=>fields[k][0]).join(', ')||'the terms in writing')+'.'
   sync();draft.focus()
@@ -542,7 +677,7 @@ const samples=button($('examples'),'Six examples',()=>{
  for(const [code,patch] of Object.entries({R:{},X:{age:'11',quote:'145000'},B:{quote:'110000'},W:{warranty:'Covered'},Q:{quote:''},S:{safety:'Smoke'}})){
   button(panel,titles[code],()=>{
    if(!discard())return
-   const data={...blank,model:'Double-door fridge',age:'3',warranty:'Expired',repairs:'0',symptom:'Not cooling, motor runs constantly',started:'Yesterday',safety:'Clear',quote:'50000',price:'285000',...patch}
+   const data={...blank,appliance:'Fridge',currency:'LKR',urgency:'This week',model:'Double-door fridge',age:'3',warranty:'Expired',repairs:'0',symptom:'Not cooling, motor runs constantly',started:'Yesterday',safety:'Clear',quote:'50000',price:'285000',...patch}
    load(data);dirty=true;render(data);$('steps').scrollIntoView()
   })
  }

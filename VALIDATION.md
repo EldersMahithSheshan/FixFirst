@@ -1,5 +1,7 @@
 # Validation
 
+Current field validation results and limitations are in the [validation matrix](validation/README.md). The links below document the earlier UI review.
+
 The extracted Workshop.zip was exercised in Linux Chromium on a temporary loopback server. Direct file navigation was blocked by managed browser policy. Windows launch, physical devices, screen readers, installed PWA behaviour, real providers and physical printers remain unverified.
 
 - [Decision checks](quiet/rules.txt) include integer money, thresholds, overrides, quote sensitivity and editable life.

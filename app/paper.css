@@ -175,3 +175,6 @@ article{padding:18px 16px 26px}
  #controls{padding:8px 0}
  #worksheet :is(input,select,button,textarea,summary){scroll-margin-block:100px}
 }
+.issue{display:block;color:#871f10;font: bold 14px/1.4 Arial,sans-serif;margin:6px 0}
+[aria-invalid=true]{border:2px solid #942311}
+#cards .issue{grid-column:1/-1}

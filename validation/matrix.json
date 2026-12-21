@@ -1,0 +1,737 @@
+[
+ [
+  {
+   "appliance": ""
+  },
+  false
+ ],
+ [
+  {
+   "appliance": "Other!"
+  },
+  false
+ ],
+ [
+  {
+   "warranty": ""
+  },
+  false
+ ],
+ [
+  {
+   "warranty": "Other!"
+  },
+  false
+ ],
+ [
+  {
+   "urgency": ""
+  },
+  false
+ ],
+ [
+  {
+   "urgency": "Other!"
+  },
+  false
+ ],
+ [
+  {
+   "repairs": ""
+  },
+  false
+ ],
+ [
+  {
+   "repairs": "Other!"
+  },
+  false
+ ],
+ [
+  {
+   "currency": ""
+  },
+  false
+ ],
+ [
+  {
+   "currency": "Other!"
+  },
+  false
+ ],
+ [
+  {
+   "safety": ""
+  },
+  false
+ ],
+ [
+  {
+   "safety": "Other!"
+  },
+  false
+ ],
+ [
+  {
+   "age": "0"
+  },
+  true
+ ],
+ [
+  {
+   "age": "50"
+  },
+  true
+ ],
+ [
+  {
+   "age": "1.5"
+  },
+  true
+ ],
+ [
+  {
+   "age": "50.1"
+  },
+  false
+ ],
+ [
+  {
+   "age": "1.22"
+  },
+  false
+ ],
+ [
+  {
+   "age": "-1"
+  },
+  false
+ ],
+ [
+  {
+   "age": ""
+  },
+  false
+ ],
+ [
+  {
+   "life": "5"
+  },
+  true
+ ],
+ [
+  {
+   "life": "25"
+  },
+  true
+ ],
+ [
+  {
+   "life": "12.5"
+  },
+  true
+ ],
+ [
+  {
+   "life": "4.99"
+  },
+  false
+ ],
+ [
+  {
+   "life": "25.01"
+  },
+  false
+ ],
+ [
+  {
+   "life": ""
+  },
+  false
+ ],
+ [
+  {
+   "symptom": "Noisy"
+  },
+  true
+ ],
+ [
+  {
+   "symptom": "Not cooling"
+  },
+  true
+ ],
+ [
+  {
+   "symptom": "සිසිල් නැත"
+  },
+  true
+ ],
+ [
+  {
+   "symptom": "水が出ない"
+  },
+  true
+ ],
+ [
+  {
+   "symptom": "abc"
+  },
+  false
+ ],
+ [
+  {
+   "symptom": "test"
+  },
+  false
+ ],
+ [
+  {
+   "symptom": "123"
+  },
+  false
+ ],
+ [
+  {
+   "symptom": "!!!"
+  },
+  false
+ ],
+ [
+  {
+   "symptom": "abc test"
+  },
+  false
+ ],
+ [
+  {
+   "symptom": "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a "
+  },
+  false
+ ],
+ [
+  {
+   "started": "Yesterday"
+  },
+  true
+ ],
+ [
+  {
+   "started": "2020-02-29"
+  },
+  true
+ ],
+ [
+  {
+   "started": "blah"
+  },
+  false
+ ],
+ [
+  {
+   "started": "2021-02-29"
+  },
+  false
+ ],
+ [
+  {
+   "started": "2999-01-01"
+  },
+  false
+ ],
+ [
+  {
+   "model": ""
+  },
+  true
+ ],
+ [
+  {
+   "model": "LG-42/B"
+  },
+  true
+ ],
+ [
+  {
+   "model": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+  },
+  true
+ ],
+ [
+  {
+   "model": "A"
+  },
+  false
+ ],
+ [
+  {
+   "model": "???"
+  },
+  false
+ ],
+ [
+  {
+   "model": "AB\n"
+  },
+  false
+ ],
+ [
+  {
+   "model": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  false
+ ],
+ [
+  {
+   "errorCode": ""
+  },
+  true
+ ],
+ [
+  {
+   "errorCode": "A-99"
+  },
+  true
+ ],
+ [
+  {
+   "errorCode": "XXXXXXXXXXXXXXXXXXXX"
+  },
+  true
+ ],
+ [
+  {
+   "errorCode": "!"
+  },
+  false
+ ],
+ [
+  {
+   "errorCode": "---"
+  },
+  false
+ ],
+ [
+  {
+   "errorCode": "YYYYYYYYYYYYYYYYYYYYY"
+  },
+  false
+ ],
+ [
+  {
+   "access": ""
+  },
+  true
+ ],
+ [
+  {
+   "access": "Side door"
+  },
+  true
+ ],
+ [
+  {
+   "access": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+  },
+  true
+ ],
+ [
+  {
+   "access": "!!"
+  },
+  false
+ ],
+ [
+  {
+   "access": "abc"
+  },
+  false
+ ],
+ [
+  {
+   "access": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  false
+ ],
+ [
+  {
+   "price": "1"
+  },
+  true
+ ],
+ [
+  {
+   "price": "1,000.01"
+  },
+  true
+ ],
+ [
+  {
+   "price": "999999999999.99"
+  },
+  true
+ ],
+ [
+  {
+   "price": "0"
+  },
+  false
+ ],
+ [
+  {
+   "price": "-1"
+  },
+  false
+ ],
+ [
+  {
+   "price": "1.000"
+  },
+  false
+ ],
+ [
+  {
+   "price": "1,00"
+  },
+  false
+ ],
+ [
+  {
+   "price": "1e4"
+  },
+  false
+ ],
+ [
+  {
+   "price": "1..2"
+  },
+  false
+ ],
+ [
+  {
+   "price": "1000000000000"
+  },
+  false
+ ],
+ [
+  {
+   "quote": ""
+  },
+  true
+ ],
+ [
+  {
+   "quote": "0.01"
+  },
+  true
+ ],
+ [
+  {
+   "quote": "0"
+  },
+  false
+ ],
+ [
+  {
+   "quote": "-1"
+  },
+  false
+ ],
+ [
+  {
+   "months": "0"
+  },
+  true
+ ],
+ [
+  {
+   "months": "120"
+  },
+  true
+ ],
+ [
+  {
+   "months": "121"
+  },
+  false
+ ],
+ [
+  {
+   "months": "-1"
+  },
+  false
+ ],
+ [
+  {
+   "months": "1.5"
+  },
+  false
+ ],
+ [
+  {
+   "timing": "2 days"
+  },
+  true
+ ],
+ [
+  {
+   "timing": "Friday"
+  },
+  true
+ ],
+ [
+  {
+   "timing": "random"
+  },
+  false
+ ],
+ [
+  {
+   "timing": "0 weeks"
+  },
+  false
+ ],
+ [
+  {
+   "technician": "Workshop A"
+  },
+  true
+ ],
+ [
+  {
+   "technician": "!!"
+  },
+  false
+ ],
+ [
+  {
+   "technician": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+  },
+  false
+ ],
+ [
+  {
+   "notes": "Includes fees"
+  },
+  true
+ ],
+ [
+  {
+   "notes": "!!!"
+  },
+  false
+ ],
+ [
+  {
+   "notes": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  false
+ ],
+ [
+  {
+   "quote": "1,0.00"
+  },
+  false
+ ],
+ [
+  {
+   "price": "1,0.00"
+  },
+  false
+ ],
+ [
+  {
+   "delivery": "1,0.00"
+  },
+  false
+ ],
+ [
+  {
+   "install": "1,0.00"
+  },
+  false
+ ],
+ [
+  {
+   "disposal": "1,0.00"
+  },
+  false
+ ],
+ [
+  {
+   "callout": "1,0.00"
+  },
+  false
+ ],
+ [
+  {
+   "parts": "1,0.00"
+  },
+  false
+ ],
+ [
+  {
+   "labour": "1,0.00"
+  },
+  false
+ ],
+ [
+  {
+   "saving": "1,0.00"
+  },
+  false
+ ],
+ [
+  {
+   "quoteB": "1,0.00"
+  },
+  false
+ ],
+ [
+  {
+   "calloutB": "1,0.00"
+  },
+  false
+ ],
+ [
+  {
+   "partsB": "1,0.00"
+  },
+  false
+ ],
+ [
+  {
+   "labourB": "1,0.00"
+  },
+  false
+ ],
+ [
+  {
+   "quoteC": "1,0.00"
+  },
+  false
+ ],
+ [
+  {
+   "calloutC": "1,0.00"
+  },
+  false
+ ],
+ [
+  {
+   "partsC": "1,0.00"
+  },
+  false
+ ],
+ [
+  {
+   "labourC": "1,0.00"
+  },
+  false
+ ],
+ [
+  {
+   "quote": "",
+   "parts": "1"
+  },
+  false
+ ],
+ [
+  {
+   "quote": "10",
+   "parts": "9",
+   "labour": "1",
+   "callout": "0.01"
+  },
+  false
+ ],
+ [
+  {
+   "quote": "10",
+   "parts": "9",
+   "labour": "1"
+  },
+  true
+ ],
+ [
+  {
+   "quoteB": "",
+   "partsB": "1"
+  },
+  false
+ ],
+ [
+  {
+   "quoteB": "10",
+   "partsB": "9",
+   "labourB": "1",
+   "calloutB": "0.01"
+  },
+  false
+ ],
+ [
+  {
+   "quoteB": "10",
+   "partsB": "9",
+   "labourB": "1"
+  },
+  true
+ ],
+ [
+  {
+   "quoteC": "",
+   "partsC": "1"
+  },
+  false
+ ],
+ [
+  {
+   "quoteC": "10",
+   "partsC": "9",
+   "labourC": "1",
+   "calloutC": "0.01"
+  },
+  false
+ ],
+ [
+  {
+   "quoteC": "10",
+   "partsC": "9",
+   "labourC": "1"
+  },
+  true
+ ],
+ [
+  {
+   "saving": "285001"
+  },
+  false
+ ],
+ [
+  {
+   "saving": "285001",
+   "ack": "yes"
+  },
+  true
+ ],
+ [
+  {
+   "warranty": "Covered",
+   "price": "",
+   "quote": "",
+   "currency": "",
+   "life": ""
+  },
+  true
+ ],
+ [
+  {
+   "safety": "Smoke",
+   "price": "",
+   "quote": "",
+   "currency": "",
+   "life": ""
+  },
+  true
+ ]
+]

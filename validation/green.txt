@@ -1,0 +1,11 @@
+156.0.8078.79
+Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///tmp/tmp31j4ujd4/index.html
+local navigation ms 175.20000000018626
+abc + anything reached costs: False
+matrix 118
+inline correction, immediate smoke, grouped price, acknowledgment reset, hidden quote focus OK
+empty, numeric, control, oversized brief blocked; valid multiline, name, phone and email intercepted OK
+original and guided legacy schemas imported OK
+required explicit choices, safety before unrelated fields and warranty without price OK
+invalid scenarios suppressed, grouped cents accepted, case unchanged
+wrong image type and oversized local photo blocked

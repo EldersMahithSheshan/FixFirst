@@ -1,0 +1,12 @@
+156.0.8078.79
+Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///tmp/tmpsctuo5t_/index.html
+local navigation ms 169.90000000037253
+360 layout, scenarios, preview, all safety options OK
+390 layout, scenarios, preview, all safety options OK
+768 layout, scenarios, preview, all safety options OK
+1280 layout, scenarios, preview, all safety options OK
+1440 layout, scenarios, preview, all safety options OK
+exact previewed provider URLs, optional email, copy + rejection, downloads, print hook, PDF content, searches OK
+case CRUD, imported quotes, search, filter, keyboard focus, no quote OK
+offline reload OK
+observed requests ['http://127.0.0.1:41969/index.html', 'http://127.0.0.1:41969/manifest.webmanifest', 'http://127.0.0.1:41969/mark.svg', 'http://127.0.0.1:41969/paper.css', 'http://127.0.0.1:41969/rules.js', 'http://127.0.0.1:41969/sw.js', 'http://127.0.0.1:41969/ticket.js'] no page errors
