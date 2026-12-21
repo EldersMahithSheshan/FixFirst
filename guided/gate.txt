@@ -1,0 +1,10 @@
+ui-ux-pro-max manual guided/system.txt
+frontend-design manual screenshots/1440.png
+web-design-guidelines manual guided/review.md
+security-best-practices manual guided/audit.txt
+security-threat-model manual guided/threat.md
+frontend-testing-debugging manual guided/browser.txt
+test-driven-development manual guided/green.txt
+systematic-debugging manual guided/regression.txt
+verification-before-completion manual guided/build.txt
+Workflow records structurally verified. Review content, exclusions and release gates separately.

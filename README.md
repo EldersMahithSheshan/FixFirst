@@ -23,3 +23,14 @@ Save case stores a complete case in this browser profile. My cases lets you reop
 Review the brief before opening WhatsApp, Gmail or your email handler. Opening shares the text with that destination. No message is sent automatically. If an app is unavailable or truncates a long link, copy or download the text. Attach any photos manually. Optional searches send the model and search term to Google after confirmation. Verify results independently.
 
 [Decision rules and architecture](ARCHITECTURE.md) · [Validation](VALIDATION.md) · [MIT licence](LICENSE) · Mahith Sheshan
+
+## Guided workshop
+
+1. Choose the appliance card, age, warranty, repairs and urgency.
+2. Pick symptom chips or type observations. Answer the warning question explicitly. Covered cases skip pricing.
+3. Enter replacement costs and up to three technician quotes. **Use this quote** swaps the chosen entry into the first slot. Totals include the listed fees. Review missing details and compare timing and warranty before selecting.
+4. Review the stamp and test the quote at ±20%. Edit the brief or draft a clarification before sharing. Brief edits, checklist ticks and photo previews are temporary. Copy edited text before leaving the result. Cases retain the underlying fields and quotes. A local photo preview clears when the dialog closes.
+
+Use **Six examples** to explore [repair](screenshots/R.png), [replacement](screenshots/X.png), [borderline](screenshots/B.png), [warranty](screenshots/W.png), [missing quote](screenshots/Q.png) and [safety](screenshots/S.png).
+
+[Appliances](screenshots/appliance.png) · [Three quotes](screenshots/quotes.png) · [Saved cases](screenshots/saved.png)

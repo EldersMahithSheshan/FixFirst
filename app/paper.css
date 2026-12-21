@@ -70,3 +70,38 @@ body{background:white;font-size:11pt}header,.intro,form,button,summary,#status,d
 .subtitle{display:block}
 button:disabled{opacity:.75;cursor:default}
 @media print{details{display:none}article details:first-of-type:has(+p){display:block}#offline{display:none}}
+#steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;list-style:none;padding:0;margin:0 0 26px;counter-reset:step}
+#steps li{counter-increment:step;border-top:4px solid #cac6bc;padding:10px 0;font-weight:bold;color:#535851}
+#steps li:before{content:'0' counter(step) '  ';font: bold 15px monospace}
+#steps [aria-current]{border-color:#d5520b;color:#903400}
+#cards,.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+#cards button,.pair div{background:white;padding:16px;border:1px solid #aaa79d;border-radius:10px}
+#cards svg{display:block;width:58px;fill:none;stroke:currentColor;stroke-width:3;margin:0 auto 10px}
+#cards [aria-pressed=true],[aria-pressed=true]{background:#ffead6;border:2px solid #ab4105;color:#702900}
+#chips,#prices,#extras{margin-bottom:18px}
+#comparison section,#panel section{padding:16px;background:white;border:1px solid var(--line);margin:12px 0}
+#comparison p,#report p{margin:10px 0}
+#panel button{margin:5px}
+#panel img{max-width:100%}
+#costs details label:has([type=checkbox]){display:flex;flex-direction:row;align-items:center;justify-content:start;gap:12px}
+input[type=checkbox]{width:44px}
+.pair strong{display:block;font-size:clamp(16px,1.6vw,24px)}
+progress{display:block;width:100%;height:26px;accent-color:#166258;margin:6px 0 14px}
+#report label:has(progress):first-of-type{position:relative}
+#report label:has(progress):first-of-type:after{content:'';position:absolute;bottom:2px;left:30%;width:20%;height:22px;border-inline:2px solid black}
+.stamp:before{content:attr(data-symbol) ' '}
+.stamp.X{color:#b23728}.stamp.R{color:#00655d}.stamp.B{color:#855000}.stamp.W{color:#154ea2}.stamp.Q{color:#6631ad}.stamp.S{color:#7a0910;background:#fff0ed}
+#report textarea{margin:12px 0}
+@media screen and (min-width:901px){article{position:sticky;top:12px}}
+@media screen and (max-width:900px){
+#steps li{font-size:13px}#steps li:before{display:block;margin-bottom:6px}
+#controls{position:sticky;bottom:0;padding:10px 0;background:#f6f2e8;z-index:2}
+#worksheet :is(input,select,button,textarea,summary){scroll-margin-block:90px}
+#cards button{padding:10px}
+}
+@media print{#steps,form[hidden],#report{display:none}article{position:static}}
+@media screen and (max-width:900px){
+ .layout:has(#report:not([hidden])) article{order:-1}
+ #worksheet:has(#report:not([hidden])) #controls{position:static}
+}
+#report label:has(progress){display:block}

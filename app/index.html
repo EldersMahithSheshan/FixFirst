@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#202520">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>FixFirst · Workshop job ticket</title>
 <link rel="stylesheet" href="paper.css">
 <link rel="icon" href="mark.svg">
@@ -19,14 +19,14 @@
 <main class="wrap">
 <div class="intro"><div><small>Workshop job ticket · No. <span id="number">0001</span></small>
 <h1>Repair it, or replace it<span>?</span></h1></div><button id="example">Try the fridge example</button></div>
-<div class="layout">
+<ol id="steps"><li>Appliance</li><li>Fault &amp; safety</li><li>Costs &amp; quotes</li><li>Verdict &amp; brief</li></ol><div class="layout">
 <form id="worksheet" autocomplete="off" novalidate>
-<fieldset><legend><i>01</i> Your appliance</legend><div id="info" class="fields"></div></fieldset>
-<div id="warning" role="alert"></div>
-<fieldset id="costs"><legend><i>02</i> Compare costs</legend><div id="prices" class="fields"></div>
-<details><summary>Breakdown &amp; annual savings</summary><div class="fields" id="extras"></div></details></fieldset>
-<p id="error" role="alert"></p>
-<div class="buttons"><button class="orange" id="calculate">Make job ticket →</button><button type="button" id="save">Save case</button><button type="button" id="export">Export JSON</button></div>
+<fieldset id="first"><legend><i>01</i> Your appliance</legend><div id="cards"></div><div id="info" class="fields"></div></fieldset>
+<fieldset id="fault"><legend><i>02</i> Fault &amp; safety</legend><div id="chips" class="buttons"></div><div id="observations" class="fields"></div></fieldset><div id="warning" role="alert"></div>
+<fieldset id="costs"><legend><i>03</i> Costs &amp; quotes</legend><div id="prices" class="fields"></div>
+<div class="fields" id="extras"></div><div id="comparison"></div></fieldset>
+<section id="report"></section><p id="error" role="alert"></p>
+<div class="buttons" id="controls"><button type="button" id="back">Back</button><button class="orange" id="calculate">Make job ticket →</button></div><div class="buttons" id="files"><button type="button" id="save">Save case</button><button type="button" id="export">Export JSON</button></div>
 </form>
 <article id="ticket" tabindex="-1" aria-label="Job ticket"></article>
 </div>

@@ -1,0 +1,20 @@
+127.0.0.1 - - [21/Dec/2026 04:46:20] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2026 04:46:20] "GET /paper.css HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2026 04:46:20] "GET /ticket.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2026 04:46:20] "GET /rules.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2026 04:46:20] "GET /sw.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2026 04:46:21] "GET /paper.css HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2026 04:46:21] "GET /mark.svg HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2026 04:46:21] "GET /rules.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2026 04:46:21] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2026 04:46:21] "GET /ticket.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2026 04:46:21] "GET /manifest.webmanifest HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2026 04:46:21] "GET /mark.svg HTTP/1.1" 200 -
+156.0.8078.79
+Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///tmp/tmpr4kjk_nv/index.html
+local navigation ms 168.60000000000582
+Traceback (most recent call last):
+  File "/workspace/FixFirst/guided/check.py", line 39, in <module>
+    assert not p.is_visible('#costs'), 'Costs visible during Appliance'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Costs visible during Appliance

@@ -1,0 +1,10 @@
+LICENSE 1071 bytes verified
+START.txt 729 bytes verified
+index.html 2652 bytes verified
+manifest.webmanifest 233 bytes verified
+mark.svg 242 bytes verified
+paper.css 7919 bytes verified
+rules.js 1851 bytes verified
+sw.js 544 bytes verified
+ticket.js 29625 bytes verified
+Exact allowlist, MIT attribution, limited credential patterns and dangerous sink checks OK. No external runtime dependencies. Not Gitleaks or a registry audit.

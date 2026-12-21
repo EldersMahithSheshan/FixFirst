@@ -11,3 +11,7 @@ The browser loads static HTML, CSS, an original SVG and two classic scripts. rul
 Amounts use integer hundredths and BigInt cross-products. Displayed percentages round to the nearest whole point. ±20% scenarios round half up to a minor unit and repeat the rules. Optional breakdowns are notes within the quote. Annual savings are unverified and excluded.
 
 Planning defaults are illustrative assumptions in years, editable per case. Fridge and air conditioner start at 12, washing machine 10 and oven 15. Divide repair by remaining assumed years and replacement by a full planning life. Remaining time floors at zero, where repair per year is unavailable. These comparisons do not predict actual service life.
+
+The four steps share one in-memory form. Incomplete safety cannot produce an economic ticket. A warning removes the comparison, provider actions and photo controls. Quote swaps move all eight fields together. Only the selected quote affects the stamp. The scenario controls recompute quote percentage, annual repair cost and classification without changing stored inputs.
+
+For years 1, 3 and 5 the outlook compares the selected upfront repair with replacement minus the entered annual energy and water saving multiplied by years. No discount, further repairs, later replacement or residual value is assumed. If a quote is missing or either planning horizon is too short the comparison is incomplete. These scenarios never determine the verdict.
