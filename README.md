@@ -6,6 +6,10 @@ Compare the cost of repairing or replacing a fridge, washing machine, air condit
 
 ![Mobile FixFirst job ticket with the verdict first and optional details collapsed](screenshots/mobile.png)
 
+## Live demo
+
+[Open the FixFirst demo](https://eldersmahithsheshan.github.io/FixFirst/) and select **Try the fridge example**. The demo shares a GitHub Pages hostname with other projects; use fictional data only and keep real cases in a local copy.
+
 ## Try it locally
 
 1. Download [Workshop.zip](Workshop.zip) and extract it.
