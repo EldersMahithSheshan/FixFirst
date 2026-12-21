@@ -1,0 +1,7 @@
+FixFirst by Mahith Sheshan
+Extract all files into one folder. Open index.html in a current browser.
+If your browser blocks local files, use an existing local static server on a dedicated origin. With Python already installed on Windows, open Terminal in this folder and run
+py -m http.server 8765 --bind 127.0.0.1
+Open http://127.0.0.1:8765/index.html and press Ctrl+C in Terminal to stop.
+Use the same browser, address and port for saved cases. Keep case exports outside this folder. File storage and clipboard support vary. Export JSON backups.
+This tool compares costs and prepares questions. It does not diagnose faults or guarantee savings, lifespan or repair success. Stop use and seek qualified help for any warning sign.
